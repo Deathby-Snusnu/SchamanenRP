@@ -1,0 +1,11 @@
+name: SchamanenRP tests
+on: [push, pull_request]
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: find . -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+      - run: lua5.1 tests/test_runtime.lua

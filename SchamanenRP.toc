@@ -1,0 +1,29 @@
+## Interface: 16001
+## Title: Schamanen RP
+## Notes: Mehrsprachige Schamanen-Rollenspieltexte
+## Version: 0.1.0
+## SavedVariablesPerCharacter: SchamanenRP_CharacterDB
+## OptionalDeps: RPChatMod
+
+config\Settings.lua
+locales\Init.lua
+locales\deDE\Texts.lua
+locales\deDE\Racial.lua
+locales\deDE\Ambient.lua
+locales\enUS\Texts.lua
+locales\enUS\Racial.lua
+locales\enUS\Ambient.lua
+locales\frFR\Texts.lua
+locales\frFR\Racial.lua
+locales\frFR\Ambient.lua
+core\Database.lua
+core\Cooldown.lua
+core\Ambient.lua
+music\MusicRP.lua
+core\Music.lua
+core\PersonalTexts.lua
+core\Text.lua
+core\Chat.lua
+core\CommandDiagnostics.lua
+core\Commands.lua
+SchamanenRP.lua

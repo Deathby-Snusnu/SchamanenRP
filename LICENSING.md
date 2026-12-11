@@ -1,0 +1,1 @@
+Program code: MPL-2.0 (LICENSE-CODE). Creative RP texts, including music-inspired original dialogue: CC BY-SA 4.0 (LICENSE-TEXTS). SPDX file headers identify the applicable license. Game names belong to their respective owners.
