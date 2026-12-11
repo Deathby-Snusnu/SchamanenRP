@@ -1,0 +1,10 @@
+-- SPDX-License-Identifier: CC-BY-SA-4.0
+-- Original role-playing dialogue and emotes.
+local _, addon = ...
+addon.localeData.enUS.racial = {
+    DWARF = { CALL_OF_THE_ANCESTORS = {"By the deepest stone! The mountains speak plainly today.", "*rubs a small rune stone between the fingers.*"}, LIGHTNING_BOLT = {"Thunder sounds like a forge hammer, only without a quitting time.", "*raises hands between which a blue spark flickers.*"}, HEALING_WAVE = {"My ancestors would say: heal first, toast later.", "*opens the palms and lets a gentle motion come to rest.*"} },
+    ORC = { CALL_OF_THE_ANCESTORS = {"The ancestors demand respect for the elements, not submission.", "*lowers the gaze in reverence and touches an ancestral amulet.*"}, LIGHTNING_BOLT = {"Storm, stand by my word as I stand by mine.", "*raises hands between which a blue spark flickers.*"}, HEALING_WAVE = {"The clan does not leave its wounded behind.", "*opens the palms and lets a gentle motion come to rest.*"} },
+    TAUREN = { CALL_OF_THE_ANCESTORS = {"The Earth Mother speaks even in the quietest footstep.", "*rests a hand on the earth in silent gratitude.*"}, LIGHTNING_BOLT = {"Sky and earth, remind us of our balance.", "*raises hands between which a blue spark flickers.*"}, HEALING_WAVE = {"Every breath belongs to the great circle.", "*opens the palms and lets a gentle motion come to rest.*"} },
+    TROLL = { CALL_OF_THE_ANCESTORS = {"The spirits have their own rhythm. Listen closely.", "*taps a quiet rhythm on the totem wood.*"}, LIGHTNING_BOLT = {"Let thunder do the drumming today.", "*raises hands between which a blue spark flickers.*"}, HEALING_WAVE = {"Life dances on while the rhythm holds.", "*opens the palms and lets a gentle motion come to rest.*"} },
+    SKYBORNE = { CALL_OF_THE_ANCESTORS = {"The wind carries memories no stone can keep.", "*tilts the head and listens to a distant breeze.*"}, LIGHTNING_BOLT = {"The sky is not a roof. It is a path.", "*raises hands between which a blue spark flickers.*"}, HEALING_WAVE = {"May every breath restore a measure of freedom.", "*opens the palms and lets a gentle motion come to rest.*"} },
+}

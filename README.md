@@ -1,3 +1,36 @@
 # SchamanenRP
 
-Initial repository for the Shaman RP class addon. Development via pull requests.
+Version 0.1.0 – initialer Entwicklungsstand für WoW Forever (Interface 16001).
+
+57 manuell aufrufbare RP-Schlüssel in deDE, enUS und frFR. Eigenständige Sprachzeilen und thematische Emote-Pools, fünf Völker mit jeweils drei Fähigkeits- und einem Ambient-Pool, vier MusicRP-Pools, persönliche Texte pro Charakter und gemeinsame Konsolendiagnose. Keine vollständige Rassen-Textmatrix.
+
+## Installation und Befehle
+
+Ordner SchamanenRP nach Interface/AddOns/ kopieren und neu laden. RPChatMod ist optional für die gemeinsame Chatsprache.
+
+```
+/shrp help
+/shrp list
+/shrp chance 100
+/shrp cooldown 0
+/shrp ambient off
+/shrp LIGHTNING_BOLT
+```
+
+Makrobeispiel (deDE; den Zaubernamen aus dem eigenen Zauberbuch übernehmen):
+```
+#showtooltip Blitzschlag
+/cast Blitzschlag
+/shrp LIGHTNING_BOLT
+```
+
+RP-Texte bestätigen keinen erfolgreichen Zauber. Es gibt keine automatische Ausgabe aus Zauberereignissen. Ambient-Timer merken Text vor; die nächste manuelle RP-Aktion kann ihn ausgeben. Totems, Schilde, Waffenverzauberungen und Selbstzauber bleiben zielneutral; Heilzauber berücksichtigen nur ein lesbares freundliches Fremdziel. REINCARNATION ist ein manueller RP-Schlüssel, kein Cast-Event. TOTEMIC_CALL und TOTEMIC_PROJECTION werden als unterschiedliche manuelle Schlüssel geführt, ohne eine unterschiedliche Spell-ID zu behaupten.
+
+## Quellen und Grenzen
+
+- https://questing.wiki/wow-forever/spells/shaman/ (Beta 1.60.1.70170).
+- https://topbuilds.gg/wow-forever/shaman/spellbook/ (1.60.1.71346, 2026-12-09; 57 Klassenfamilien plus 5 generische Einträge).
+- https://talentsforever.com/shaman/races (fünf Völker, Build 1.60.1.71309).
+- Lokalisierte Zaubernamen sind redaktionelle Zuordnungen; im Makro Namen aus dem Client übernehmen. Keine kopierten Zauberbeschreibungen. Numerische Registry, RPControlCenter, RPTextStudio und RPAddOns-Manifest sind Folgearbeiten. Ingame-Abnahme ausstehend.
+
+Code MPL-2.0; Texte CC BY-SA 4.0. Abgeleitete Programmdateien aus SchurkenRP/KriegerRP, Copyright (c) 2026 Hannes Weichselbaum; siehe NOTICE.
