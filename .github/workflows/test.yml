@@ -9,3 +9,4 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: find . -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
       - run: lua5.1 tests/test_runtime.lua
+      - run: lua5.1 tests/test_content_depth.lua

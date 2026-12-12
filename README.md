@@ -1,8 +1,11 @@
 # SchamanenRP
 
-Version 0.1.0 – initialer Entwicklungsstand für WoW Forever (Interface 16001).
+Version 0.2.0 – erste redaktionelle Inhaltswelle für WoW Forever (Interface 16001).
 
-57 manuell aufrufbare RP-Schlüssel in deDE, enUS und frFR. Eigenständige Sprachzeilen und thematische Emote-Pools, fünf Völker mit jeweils drei Fähigkeits- und einem Ambient-Pool, vier MusicRP-Pools, persönliche Texte pro Charakter und gemeinsame Konsolendiagnose. Keine vollständige Rassen-Textmatrix.
+57 manuell aufrufbare RP-Schlüssel in deDE, enUS und frFR. Eigenständige Sprachzeilen und thematische Emote-Pools, fünf Völker mit jeweils fünf Fähigkeits- und einem Ambient-Pool, vier MusicRP-Pools, persönliche Texte pro Charakter und gemeinsame Konsolendiagnose. Alle 57 Fähigkeiten haben mindestens vier allgemeine Varianten je Sprache. Wiederverwendete Standard-Emotes zwischen Fähigkeiten durch individuelle Handlungen ersetzt. Keine vollständige Rassen-Textmatrix.
+
+
+Jeder vorhandene MusicRP-Pool enthält drei eigene Texte pro Sprache; Ambient wurde um zwei eigenständige Einträge pro Pool ergänzt. Die Zielgrößen der gesamten Inhaltswelle sind noch nicht erreicht.
 
 ## Installation und Befehle
 
@@ -31,6 +34,6 @@ RP-Texte bestätigen keinen erfolgreichen Zauber. Es gibt keine automatische Aus
 - https://questing.wiki/wow-forever/spells/shaman/ (Beta 1.60.1.70170).
 - https://topbuilds.gg/wow-forever/shaman/spellbook/ (1.60.1.71346, 2026-12-09; 57 Klassenfamilien plus 5 generische Einträge).
 - https://talentsforever.com/shaman/races (fünf Völker, Build 1.60.1.71309).
-- Lokalisierte Zaubernamen sind redaktionelle Zuordnungen; im Makro Namen aus dem Client übernehmen. Keine kopierten Zauberbeschreibungen. Numerische Registry, RPControlCenter, RPTextStudio und RPAddOns-Manifest sind Folgearbeiten. Ingame-Abnahme ausstehend.
+- Lokalisierte Zaubernamen sind redaktionelle Zuordnungen; im Makro Namen aus dem Client übernehmen. Keine kopierten Zauberbeschreibungen. Numerische Registry, RPControlCenter und RPTextStudio unterstützen das AddOn; der Sammlungszeiger wird separat aktualisiert. Ingame-Abnahme ausstehend.
 
 Code MPL-2.0; Texte CC BY-SA 4.0. Abgeleitete Programmdateien aus SchurkenRP/KriegerRP, Copyright (c) 2026 Hannes Weichselbaum; siehe NOTICE.
