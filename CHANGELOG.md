@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (unveröffentlicht)
+
+- Alle 57 RP-Fähigkeiten mit individuellen dreisprachigen Dialogen und Emotes erweitert; vielfach wiederverwendete allgemeine Emotes im Fähigkeitskatalog durch spezifische Handlungen ersetzt.
+- Keine Änderung an Zielregeln, Chat, Events oder SavedVariables. Weitere Rassen-, Ambient- und MusicRP-Inhalte sowie Texttiefe folgen innerhalb der Inhaltswelle.
+
 ## 0.1.0 (unveröffentlicht)
 
 - 57 dreisprachige RP-Schlüssel, fünf Völker mit je drei Fähigkeits- und einem Ambient-Pool, vier MusicRP-Pools, persönliche Texte und manuelle Konsolenbefehle.

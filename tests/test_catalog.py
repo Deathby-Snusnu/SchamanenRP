@@ -3,7 +3,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 class Catalog(unittest.TestCase):
     def test_toc(self):
         toc = (ROOT / "SchamanenRP.toc").read_text(encoding="utf-8")
-        self.assertIn("## Version: 0.1.0", toc)
+        self.assertIn("## Version: 0.2.0", toc)
         for line in toc.splitlines():
             if line.endswith(".lua"):
                 self.assertTrue((ROOT / line.replace(chr(92), "/")).is_file(), line)
