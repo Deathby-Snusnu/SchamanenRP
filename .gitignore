@@ -1,0 +1,6 @@
+# Python test and development artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-*/
