@@ -1,0 +1,11 @@
+name: RP suite local console contract
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1 lua5.4
+      - run: lua5.1 tests/test_console.lua && lua5.4 tests/test_console.lua

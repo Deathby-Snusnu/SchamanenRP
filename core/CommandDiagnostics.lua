@@ -1,12 +1,13 @@
 -- SPDX-License-Identifier: MPL-2.0
 -- Shared class console contract. Local diagnostics only: never send RP chat.
 local _, addon = ...
+local L = addon.Console.L
 local function flag(value)
-    return value and "an" or "aus"
+    return value and L("an", "on", "actif") or L("aus", "off", "inactif")
 end
 local function pending()
-    if type(addon.HasPendingAmbient) ~= "function" then return "unbekannt" end
-    return addon.HasPendingAmbient() and "ja" or "nein"
+    if type(addon.HasPendingAmbient) ~= "function" then return L("unbekannt", "unknown", "inconnu") end
+    return addon.HasPendingAmbient() and L("ja", "yes", "oui") or L("nein", "no", "non")
 end
 local function language()
     return type(addon.GetOutputLanguage) == "function" and addon.GetOutputLanguage()
@@ -14,9 +15,9 @@ local function language()
 end
 local function remaining()
     local getter = addon.GetRemainingCooldown or addon.CooldownRemaining
-    if type(getter) ~= "function" then return "unbekannt" end
+    if type(getter) ~= "function" then return L("unbekannt", "unknown", "inconnu") end
     local value = getter()
-    return type(value) == "number" and (tostring(math.ceil(math.max(0, value))) .. "s") or "unbekannt"
+    return type(value) == "number" and (tostring(math.ceil(math.max(0, value))) .. "s") or L("unbekannt", "unknown", "inconnu")
 end
 local function personalCount()
     local count = 0
@@ -34,39 +35,52 @@ function addon.CommandHelp(prefix)
     addon.Notify(prefix .. " language/lang deDE|enUS|frFR | channel")
     addon.Notify(prefix .. " ambient on|off|status|test | chance 0-100 | interval MIN MAX | combat on/off")
     addon.Notify(prefix .. " music on|off|status|chance 0-100")
-    addon.Notify("chance, cooldown, racial, language/lang und channel ohne Wert zeigen die Einstellung.")
+    addon.Notify(L("chance, cooldown, racial, language/lang und channel ohne Wert zeigen die Einstellung.",
+        "chance, cooldown, racial, language/lang and channel without a value show the setting.",
+        "chance, cooldown, racial, language/lang et channel sans valeur affichent le réglage."))
 end
 
 function addon.CommandStatus()
     local db = addon.db
-    addon.Notify("Status: " .. (addon.ready and "bereit" or "nicht bereit"))
-    addon.Notify("Chance: " .. tostring(db.textChance) .. "% | Cooldown: " ..
-        tostring(db.cooldown) .. "s | Rest: " .. remaining() ..
-        " | Volkstexte: " .. tostring(db.racialTextChance) .. "%")
-    addon.Notify("Sprache: " .. tostring(language()) .. " | Kanal: " .. tostring(db.chatChannel))
+    local status = addon.ready and L("bereit", "ready", "prêt") or L("nicht bereit", "not ready", "non prêt")
+    if addon.Console.ClassMatches() == false then
+        status = status .. L(" | RP inaktiv (andere Klasse)", " | RP inactive (other class)", " | RP inactif (autre classe)")
+    end
+    addon.Notify("Status: " .. status)
+    addon.Notify(L("Chance: ", "Chance: ", "Chance : ") .. tostring(db.textChance) .. "% | Cooldown: " ..
+        tostring(db.cooldown) .. "s" .. L(" | Rest: ", " | Remaining: ", " | Reste : ") .. remaining() ..
+        L(" | Volkstexte: ", " | Racial texts: ", " | Textes raciaux : ") .. tostring(db.racialTextChance) .. "%")
+    addon.Notify(L("Sprache: ", "Language: ", "Langue : ") .. tostring(language()) ..
+        L(" | Kanal: ", " | Channel: ", " | Canal : ") .. tostring(db.chatChannel))
     addon.Notify("Ambient: " .. flag(db.ambientEnabled) .. " | Chance: " ..
-        tostring(db.ambientChance) .. "% | Intervall: " .. tostring(db.ambientMinInterval) ..
-        "-" .. tostring(db.ambientMaxInterval) .. "s | Kampf: " ..
-        flag(db.ambientInCombat) .. " | Vorgemerkt " .. pending())
+        tostring(db.ambientChance) .. "%" .. L(" | Intervall: ", " | Interval: ", " | Intervalle : ") ..
+        tostring(db.ambientMinInterval) .. "-" .. tostring(db.ambientMaxInterval) .. "s" ..
+        L(" | Kampf: ", " | Combat: ", " | Combat : ") .. flag(db.ambientInCombat) ..
+        L(" | Vorgemerkt ", " | Pending ", " | En attente ") .. pending())
     addon.Notify("MusicRP: " .. flag(db.musicEnabled) .. " | Chance: " ..
-        tostring(db.musicChance) .. "% | Persoenliche Schluessel: " .. personalCount())
+        tostring(db.musicChance) .. "%" .. L(" | Persönliche Schlüssel: ", " | Personal keys: ", " | Clés personnelles : ") .. personalCount())
 end
 
-function addon.CommandDebug(expectedClass, version)
+function addon.CommandDebug(expectedClass)
     addon.CommandStatus()
     local _, class = UnitClass("player")
     local _, race = UnitRace("player")
-    addon.Notify("Debug: Version=" .. version .. " | Klasse=" .. tostring(class) ..
-        " | Erwartet=" .. expectedClass .. " | Volk=" .. tostring(race))
-    addon.Notify("Klassenfilter: " .. (class == expectedClass and "passend" or "Ausgabe gesperrt") ..
-        " | RPChatMod=" .. (type(_G.RPChatMod) == "table" and "geladen" or "nicht geladen"))
+    addon.Notify("Debug: Version=" .. addon.Console.Version() ..
+        L(" | Klasse=", " | Class=", " | Classe=") .. tostring(class) ..
+        L(" | Erwartet=", " | Expected=", " | Attendue=") .. expectedClass ..
+        L(" | Volk=", " | Race=", " | Race=") .. tostring(race))
+    addon.Notify(L("Klassenfilter: ", "Class filter: ", "Filtre de classe : ") ..
+        (class == expectedClass and L("passend", "matches", "compatible")
+            or L("Ausgabe gesperrt", "RP blocked", "RP bloqué")) ..
+        " | RPChatMod=" .. (type(_G.RPChatMod) == "table" and L("geladen", "loaded", "chargé")
+            or L("nicht geladen", "not loaded", "non chargé")))
     local locales = {}
     for _, code in ipairs({"deDE", "enUS", "frFR"}) do
         if type(addon.localeData) == "table" and type(addon.localeData[code]) == "table" then
             locales[#locales+1] = code
         end
     end
-    addon.Notify("Sprachdaten: " .. table.concat(locales, ", ") ..
+    addon.Notify(L("Sprachdaten: ", "Locale data: ", "Données linguistiques : ") .. table.concat(locales, ", ") ..
         " | SavedVariables: " .. type(addon.db))
 end
 
@@ -84,7 +98,7 @@ function addon.HandleCommandQuery(command, argument, prefix)
     if command ~= "racial" then return false end
     local n = argument:match("^%d+$") and tonumber(argument)
     if not n or n < 0 or n > 100 or n ~= math.floor(n) then
-        addon.Notify("Benutzung: " .. prefix .. " racial 0-100")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. prefix .. " racial 0-100")
         return true
     end
     addon.db.racialTextChance = n

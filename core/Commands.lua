@@ -3,8 +3,8 @@ local _, addon = ...
 SLASH_SCHAMANENRP1 = "/shrp"
 SLASH_SCHAMANENRP2 = "/schamanenrp"
 
-local function notify(message)
-    print("|cffffaa55SchamanenRP:|r " .. tostring(message))
+local function notify(message, level)
+    addon.Console.Notify(message, level)
 end
 addon.Notify = notify
 local languages = {de="deDE", en="enUS", fr="frFR", dede="deDE", enus="enUS", frfr="frFR"}
@@ -183,7 +183,7 @@ SlashCmdList["SCHAMANENRP"] = function(message)
     if addon.HandleCommandQuery(command, arg, "/shrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
-    elseif command == "debug" then addon.CommandDebug("SHAMAN", "0.2.0")
+    elseif command == "debug" then addon.CommandDebug("SHAMAN")
     elseif command == "list" then listKeys(arg:lower())
     elseif command == "music" then MusicCommand(arg)
     elseif command == "ambient" then ambient(arg)

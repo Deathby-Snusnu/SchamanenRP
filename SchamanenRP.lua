@@ -30,5 +30,5 @@ frame:SetScript("OnEvent", function()
     addon.InitializeDatabase()
     addon.ready = true
     if addon.ResetAmbientTimer then addon.ResetAmbientTimer() end
-    print("|cffffaa55SchamanenRP 0.2.0 geladen.|r /shrp help")
+    addon.Console.Login()
 end)

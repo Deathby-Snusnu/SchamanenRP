@@ -24,8 +24,11 @@ env.CreateFrame=function() return {
 env.math=setmetatable({random=function(a,b) if b then return a end return 1 end},{__index=math})
 for line in io.lines("SchamanenRP.toc") do
  if line:match("%.lua$") then
-  local f=assert(loadfile((line:gsub("\\","/"))))
-  setfenv(f,env); f("SchamanenRP",addon)
+  local path=line:gsub("\\","/")
+  local f
+  if setfenv then f=assert(loadfile(path)); setfenv(f,env)
+  else f=assert(loadfile(path,"t",env)) end
+  f("SchamanenRP",addon)
  end
 end
 assert(#events==1 and #messages==0)
