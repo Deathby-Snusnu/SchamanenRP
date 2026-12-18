@@ -1,10 +1,10 @@
 local addon = {}
 local env = setmetatable({}, {__index=_G})
 env._G=env
-local messages,timers,events={}, {}, {}
+local messages,timers,events,console={}, {}, {}, {}
 local currentClass,targetKind,clock="SHAMAN","friend",100
 env.SlashCmdList={}
-env.print=function() end
+env.print=function(s) console[#console+1]=s end
 env.GetTime=function() return clock end
 env.UnitClass=function() return currentClass,currentClass end
 env.UnitRace=function() return "Dwarf","Dwarf" end
@@ -24,8 +24,11 @@ env.CreateFrame=function() return {
 env.math=setmetatable({random=function(a,b) if b then return a end return 1 end},{__index=math})
 for line in io.lines("SchamanenRP.toc") do
  if line:match("%.lua$") then
-  local f=assert(loadfile((line:gsub("\\","/"))))
-  setfenv(f,env); f("SchamanenRP",addon)
+  local path=line:gsub("\\","/")
+  local f
+  if setfenv then f=assert(loadfile(path)); setfenv(f,env)
+  else f=assert(loadfile(path,"t",env)) end
+  f("SchamanenRP",addon)
  end
 end
 assert(#events==1 and #messages==0)
@@ -38,6 +41,21 @@ addon.db.ambientEnabled=false; addon.ResetAmbientTimer()
 assert(not addon.HasPendingAmbient())
 local command=env.SlashCmdList.SCHAMANENRP
 command("help"); command("status"); assert(#messages==0)
+local prefix="|cff58A8FFSchamanenRP:|r "
+for _, input in ipairs({"channel INVALID", "list invalid", "ambient chance 101",
+    "ambient interval 60 30", "ambient invalid", "music chance 101", "music invalid",
+    "language invalid", "chance 101", "cooldown 3601", "racial 101", "INVALID"}) do
+ command(input)
+ assert(console[#console]:find(prefix.."|cffFF6060",1,true)==1, input..": "..console[#console])
+end
+currentClass="MAGE"; command("ambient test")
+assert(console[#console]==prefix.."|cffFFD166Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).|r")
+currentClass="SHAMAN"
+addon.ready=false; command("status")
+assert(console[#console]==prefix.."|cffFFD166Noch nicht initialisiert.|r")
+addon.ready=true; command("channel SAY")
+assert(console[#console]==prefix.."Kanal: SAY (Emotes bleiben /me)")
+assert(#messages==0)
 assert(addon.BuildText("HEALING_WAVE"):find("TestTarget",1,true))
 targetKind="self"; assert(not addon.BuildText("HEALING_WAVE"):find("TestTarget",1,true))
 targetKind="enemy"; assert(not addon.BuildText("HEALING_WAVE"):find("TestTarget",1,true))
