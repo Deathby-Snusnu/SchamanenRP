@@ -98,7 +98,7 @@ function addon.HandleCommandQuery(command, argument, prefix)
     if command ~= "racial" then return false end
     local n = argument:match("^%d+$") and tonumber(argument)
     if not n or n < 0 or n > 100 or n ~= math.floor(n) then
-        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. prefix .. " racial 0-100")
+        addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. prefix .. " racial 0-100", "error")
         return true
     end
     addon.db.racialTextChance = n

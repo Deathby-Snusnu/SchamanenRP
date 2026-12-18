@@ -19,7 +19,7 @@ end
 
 local function listKeys(mode)
     if mode ~= "" and mode ~= "racial" and mode ~= "all" then
-        notify("Benutzung: /shrp list [racial|all]")
+        notify("Benutzung: /shrp list [racial|all]", "error")
         return
     end
     local found = {}
@@ -114,7 +114,7 @@ local function ambient(arguments)
     tail = tail or ""
     if action == "test" and tail == "" then
         if not addon.TryAmbient(nil, true) then
-            notify("Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).")
+            notify("Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).", "warning")
         end
     elseif (action == "on" or action == "off") and tail == "" then
         addon.db.ambientEnabled = action == "on"
@@ -124,7 +124,7 @@ local function ambient(arguments)
         status()
     elseif action == "chance" then
         local n = integer(tail, 100)
-        if not n then notify("Benutzung: /shrp ambient chance 0-100"); return end
+        if not n then notify("Benutzung: /shrp ambient chance 0-100", "error"); return end
         addon.db.ambientChance = n
         notify("Ambient-Chance: " .. n .. "%")
     elseif action == "combat" and (tail == "on" or tail == "off") then
@@ -134,14 +134,14 @@ local function ambient(arguments)
         local a, b = tail:match("^(%d+)%s+(%d+)$")
         local min, max = integer(a, 7200, 30), integer(b, 7200, 30)
         if not min or not max or min > max then
-            notify("Benutzung: /shrp ambient interval MIN MAX (30-7200s)")
+            notify("Benutzung: /shrp ambient interval MIN MAX (30-7200s)", "error")
             return
         end
         addon.db.ambientMinInterval, addon.db.ambientMaxInterval = min, max
         addon.ResetAmbientTimer()
         notify("Ambient-Intervall: " .. min .. "-" .. max .. "s")
     else
-        notify("/shrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]")
+        notify("/shrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]", "error")
     end
 end
 
@@ -164,12 +164,12 @@ local function MusicCommand(argument)
     elseif command == "chance" then
         local n = tonumber(value)
         if not n or n ~= math.floor(n) or n < 0 or n > 100 then
-            notify("Benutzung: /shrp music chance 0-100")
+            notify("Benutzung: /shrp music chance 0-100", "error")
             return
         end
         addon.db.musicChance = n
     elseif command ~= "" and command ~= "status" then
-        notify("Benutzung: /shrp music on|off|status|chance 0-100")
+        notify("Benutzung: /shrp music on|off|status|chance 0-100", "error")
         return
     end
     notify("MusicRP: " .. (addon.db.musicEnabled and "an" or "aus") .. " | Chance " .. tostring(addon.db.musicChance) .. "%")
@@ -179,7 +179,7 @@ SlashCmdList["SCHAMANENRP"] = function(message)
     local input = (message or ""):match("^%s*(.-)%s*$")
     local command, arg = input:match("^(%S+)%s*(.-)%s*$")
     command, arg = command and command:lower() or "help", arg or ""
-    if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert."); return end
+    if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert.", "warning"); return end
     if addon.HandleCommandQuery(command, arg, "/shrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
@@ -189,18 +189,18 @@ SlashCmdList["SCHAMANENRP"] = function(message)
     elseif command == "ambient" then ambient(arg)
     elseif command == "language" or command == "lang" then
         local lang = languages[arg:lower()]
-        if not lang then notify("Benutzung: /shrp language deDE|enUS|frFR"); return end
+        if not lang then notify("Benutzung: /shrp language deDE|enUS|frFR", "error"); return end
         addon.db.outputLanguage = lang
         notify("Textsprache: " .. lang)
     elseif command == "channel" then
         local ch = arg:upper()
-        if not channels[ch] then notify("Ungueltiger Kanal."); return end
+        if not channels[ch] then notify("Ungueltiger Kanal.", "error"); return end
         addon.db.chatChannel = ch
         notify("Kanal: " .. ch .. " (Emotes bleiben /me)")
     elseif command == "chance" or command == "cooldown" or command == "racial" then
         local limit = command == "cooldown" and 3600 or 100
         local n = integer(arg, limit)
-        if not n then notify("Benutzung: /shrp " .. command .. " 0-" .. limit); return end
+        if not n then notify("Benutzung: /shrp " .. command .. " 0-" .. limit, "error"); return end
         local field = command == "chance" and "textChance" or
             (command == "cooldown" and "cooldown" or "racialTextChance")
         addon.db[field] = n
@@ -209,7 +209,7 @@ SlashCmdList["SCHAMANENRP"] = function(message)
     else
         local key = input:upper()
         if not (addon.localeData.deDE.texts or {})[key] and not addon.HasPersonalTextKey(key) then
-            notify("Unbekannter Faehigkeits-Schluessel: " .. key .. " (/shrp list)")
+            notify("Unbekannter Faehigkeits-Schluessel: " .. key .. " (/shrp list)", "error")
             return
         end
         addon.TryText(key)
