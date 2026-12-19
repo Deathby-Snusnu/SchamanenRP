@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: SchamanenRP
 ## Notes: Mehrsprachige Schamanen-Rollenspieltexte
-## Version: 0.2.1
+## Version: 0.2.2
 ## SavedVariablesPerCharacter: SchamanenRP_CharacterDB
 ## OptionalDeps: RPChatMod
 

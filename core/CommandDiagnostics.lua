@@ -102,6 +102,6 @@ function addon.HandleCommandQuery(command, argument, prefix)
         return true
     end
     addon.db.racialTextChance = n
-    addon.Notify("Volkstexte: " .. tostring(n) .. "%")
+    addon.Notify(L("Volkstexte: ", "Racial texts: ", "Textes raciaux : ") .. tostring(n) .. "%")
     return true
 end

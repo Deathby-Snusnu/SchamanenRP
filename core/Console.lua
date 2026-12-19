@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MPL-2.0
--- RP suite local console contract v1. Identical standalone implementation in
+-- RP suite local console contract v2. Identical standalone implementation in
 -- each AddOn; no required dependency, no gameplay events or player chat.
 local name, addon = ...
 local profiles = {
@@ -69,6 +69,14 @@ function console.Login()
     if shown then return end
     shown = true
     local matches = console.ClassMatches()
+    -- SavedVariables are available by PLAYER_LOGIN, regardless of handler order.
+    -- Only a compatible central addon can opt a character into quiet login.
+    local core, saved = _G.RPChatMod, _G.RPChatMod_CharacterDB
+    if matches == false and type(core) == "table"
+        and type(core.defaults) == "table" and core.defaults.quietLogin == false
+        and type(saved) == "table" and saved.quietLogin == true then
+        return
+    end
     local status = color("A6E3A1", console.L("Geladen", "Loaded", "Chargé"))
     if matches == false then
         status = status .. " · " .. color("C0C0C0", console.L(
