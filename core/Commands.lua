@@ -130,7 +130,7 @@ local function ambient(arguments)
         notify(L("Ambient-Chance: ", "Ambient chance: ", "Chance ambiante : ") .. n .. "%")
     elseif action == "combat" and (tail == "on" or tail == "off") then
         addon.db.ambientInCombat = tail == "on"
-        notify(L("Ambient im Kampf: ", "Ambient in combat: ", "Ambiance en combat : ") .. tail)
+        notify(L("Ambient im Kampf: ", "Ambient in combat: ", "Ambiance en combat : ") .. (addon.db.ambientInCombat and L("an", "on", "actif") or L("aus", "off", "inactif")))
     elseif action == "interval" then
         local a, b = tail:match("^(%d+)%s+(%d+)$")
         local min, max = integer(a, 7200, 30), integer(b, 7200, 30)
