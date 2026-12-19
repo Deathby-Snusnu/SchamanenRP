@@ -126,4 +126,53 @@ for _, locale in ipairs({"deDE","enUS","frFR"}) do
         end
     end
 end
+-- Exercise the real class command handler in every supported UI locale.
+-- The RP language and command grammar remain independent of UI localization.
+if profile[3] then
+    for _, values in ipairs({
+        {"deDE", "Benutzung: ", "aus"},
+        {"enUS", "Usage: ", "off"},
+        {"enGB", "Usage: ", "off"},
+        {"frFR", "Utilisation : ", "inactif"},
+        {"esES", "Benutzung: ", "aus"},
+    }) do
+        local c, messages, addon, env=load(values[1], profile[3], modern, legacy)
+        env.SlashCmdList={}
+        env.UnitRace=function() return "Dwarf","Dwarf" end
+        addon.Notify=c.Notify
+        addon.ready=true
+        addon.db={outputLanguage="deDE",textChance=30,cooldown=20,chatChannel="SAY",
+            racialTextChance=40,ambientEnabled=false,ambientChance=20,ambientMinInterval=60,
+            ambientMaxInterval=120,ambientInCombat=false,musicEnabled=false,musicChance=15}
+        addon.localeData={deDE={texts={}}}
+        addon.availableLocales={deDE=true,enUS=true,frFR=true}
+        addon.outputLanguages=addon.availableLocales
+        addon.GetOutputLanguage=function() return addon.db.outputLanguage end
+        addon.IsLocaleLoaded=function(code) return code=="deDE" end
+        addon.HasPersonalTextKey=function() return false end
+        addon.GetPlayerRaceToken=function() return "Dwarf" end
+        addon.NormalizeRace=function(race) return race end
+        addon.HasPendingAmbient=function() return false end
+        addon.TryText=function() error("Invalid command must not emit RP text") end
+        addon.TryAmbient=function() error("Status must not emit ambient text") end
+        for _, path in ipairs({"core/CommandDiagnostics.lua","core/Commands.lua"}) do
+            local f
+            if setfenv then f=assert(loadfile(path)); setfenv(f,env)
+            else f=assert(loadfile(path,"t",env)) end
+            f(name,addon)
+        end
+        local command=assert(env.SlashCmdList[name:upper()],name)
+        local before=#messages
+        command("list invalid")
+        local usage=table.concat(messages,"\n",before+1)
+        assert(usage:find(values[2],1,true),usage)
+        assert(usage:find(profile[1]:match("^%S+").." list [",1,true),usage)
+        before=#messages
+        command("music status")
+        local music=table.concat(messages,"\n",before+1)
+        assert(music:find("MusicRP",1,true) and music:find(values[3],1,true),music)
+        assert(addon.db.outputLanguage=="deDE" and addon.db.textChance==30)
+        assert(addon.db.musicEnabled==false and addon.db.musicChance==15)
+    end
+end
 print(name .. " console contract passed")
