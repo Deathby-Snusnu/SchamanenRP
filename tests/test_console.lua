@@ -101,4 +101,29 @@ if profile[3] then
         end
     end
 end
+-- Quiet login is opt-in, safe without the core or with an old core,
+-- and does not suppress active/unknown classes, utilities or diagnostics.
+for _, locale in ipairs({"deDE","enUS","frFR"}) do
+    for _, scenario in ipairs({
+        {core=false, saved=true}, {core=true, saved=false},
+        {core=true, saved="true"}, {core=true, saved=true, old=true},
+        {core=true, saved=true, quiet=true},
+    }) do
+        for _, class in ipairs({"OTHER", profile[3] or "MAGE", false}) do
+            local c, notes, _, env = load(locale,class or nil,modern,legacy)
+            if scenario.core then
+                env.RPChatMod = {defaults=scenario.old and {} or {quietLogin=false}}
+            end
+            env.RPChatMod_CharacterDB = {quietLogin=scenario.saved}
+            c.Login(); c.Login()
+            local hidden = scenario.quiet and profile[3] and class == "OTHER"
+            assert(#notes == (hidden and 0 or 1), "Incorrect quiet login visibility")
+            c.Notify("Warning", "warning"); c.Notify("Error", "error")
+            assert(#notes == (hidden and 2 or 3))
+            assert(notes[#notes-1]:find("FFD166Warning",1,true))
+            assert(notes[#notes]:find("FF6060Error",1,true))
+            assert(env.RPChatMod_CharacterDB.quietLogin == scenario.saved)
+        end
+    end
+end
 print(name .. " console contract passed")
