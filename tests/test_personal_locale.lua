@@ -25,6 +25,7 @@ local function instance()
         SendChatMessage=function() error("Personal text selection must not send") end,
         DoEmote=function() error("Personal text selection must not trigger native emotes") end,
     },{__index=_G})
+    env.CreateFrame=function() return {SetScript=function() end} end
     env._G=env
     local function load(path)
         local f
@@ -35,6 +36,10 @@ local function instance()
     local f=io.open("core/PersonalTexts.lua")
     if f then f:close(); load("core/PersonalTexts.lua") end
     load("core/Text.lua")
+    
+    load("music/MusicRP.lua")
+    load("core/Music.lua")
+    app.NormalizeRace=function(race) return race end
     return app
 end
 local app=instance()
@@ -69,3 +74,52 @@ assert(other.BuildText("TEST_CHARACTER")=="other")
 assert(app.BuildText("TEST_CHARACTER")=="legacy")
 assert(other.db.personalTextsByLocale==nil)
 print(profile.." personal locale contract passed")
+
+-- Ambient and MusicRP use the existing localized pools, without sending chat.
+local personal=instance()
+local pools=personal.db.personalTextsByLocale
+local function ambient(category)
+    return personal.BuildAmbient(category)
+end
+for _, data in pairs(personal.localeData) do data.ambient={Dwarf={"ambient standard"},NEUTRAL={"ambient standard"}} end
+local category=nil
+assert(ambient(category)=="ambient standard")
+pools.deDE.AMBIENT_DEFAULT={"ambient de"}
+pools.enUS.AMBIENT_DEFAULT={"ambient en"}
+pools.frFR.AMBIENT_DEFAULT={"ambient fr"}
+
+assert(ambient(category)=="ambient de")
+personal.db.outputLanguage="enUS"
+assert(ambient(category)=="ambient en")
+personal.db.outputLanguage="frFR"
+assert(ambient(category)=="ambient fr")
+pools.frFR.AMBIENT_DEFAULT={"%s","%p","%q","/say invalid"}
+assert(ambient(category)=="ambient standard")
+
+personal.db.outputLanguage="deDE"
+local key="TEST_MUSIC"
+personal.musicRP.deDE[key]={"music standard"}
+personal.musicRP.enUS[key]={"music english standard"}
+
+pools.deDE.MUSIC_TEST_MUSIC={"music de"}
+pools.enUS.MUSIC_TEST_MUSIC={"music en"}
+personal.db.musicEnabled=false
+personal.db.musicChance=100
+assert(personal.ChooseMusicText(key)==nil)
+personal.db.musicEnabled=true
+personal.db.musicChance=0
+assert(personal.ChooseMusicText(key)==nil)
+personal.db.musicChance=100
+assert(personal.ChooseMusicText(key)=="music de")
+personal.db.outputLanguage="enUS"
+assert(personal.ChooseMusicText(key)=="music en")
+pools.enUS.MUSIC_TEST_MUSIC={"%s","%q","/say invalid"}
+assert(personal.ChooseMusicText(key)=="music english standard")
+personal.db.outputLanguage="frFR"
+assert(personal.ChooseMusicText(key)=="music standard")
+-- The ordinary personal text remains ahead of MusicRP.
+pools.frFR.TEST_MUSIC={"normal personal"}
+pools.frFR.MUSIC_TEST_MUSIC={"music fr"}
+assert(personal.BuildText(key)=="normal personal")
+assert(other.db.personalTextsByLocale==nil)
+print(profile.." personal Ambient/MusicRP contract passed")
