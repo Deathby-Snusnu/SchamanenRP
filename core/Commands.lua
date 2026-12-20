@@ -52,7 +52,7 @@ local function listKeys(mode)
         end
     end
     if mode ~= "racial" then
-        for key in pairs(addon.db.personalTexts or {}) do
+        for key in pairs(addon.GetPersonalTextKeys()) do
             if addon.HasPersonalTextKey(key) then add(key, "Persoenlich") end
         end
     end
