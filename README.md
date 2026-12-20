@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.2.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -10,12 +12,11 @@ Quiet Login: optionaler, charakterbezogener Modus über RPChatMod; nur Login-Zei
 
 Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
 
-# SchamanenRP
+## SchamanenRP
 
 Version 0.2.0 – erste redaktionelle Inhaltswelle für WoW Forever (Interface 16001).
 
 57 manuell aufrufbare RP-Schlüssel in deDE, enUS und frFR. Eigenständige Sprachzeilen und thematische Emote-Pools, fünf Völker mit jeweils fünf Fähigkeits- und einem Ambient-Pool, vier MusicRP-Pools, persönliche Texte pro Charakter und gemeinsame Konsolendiagnose. Alle 57 Fähigkeiten haben mindestens vier allgemeine Varianten je Sprache. Wiederverwendete Standard-Emotes zwischen Fähigkeiten durch individuelle Handlungen ersetzt. Keine vollständige Rassen-Textmatrix.
-
 
 Jeder vorhandene MusicRP-Pool enthält drei eigene Texte pro Sprache; Ambient wurde um zwei eigenständige Einträge pro Pool ergänzt. Die Zielgrößen der gesamten Inhaltswelle sind noch nicht erreicht.
 
@@ -23,7 +24,7 @@ Jeder vorhandene MusicRP-Pool enthält drei eigene Texte pro Sprache; Ambient wu
 
 Ordner SchamanenRP nach Interface/AddOns/ kopieren und neu laden. RPChatMod ist optional für die gemeinsame Chatsprache.
 
-```
+```text
 /shrp help
 /shrp list
 /shrp chance 100
@@ -33,7 +34,8 @@ Ordner SchamanenRP nach Interface/AddOns/ kopieren und neu laden. RPChatMod ist 
 ```
 
 Makrobeispiel (deDE; den Zaubernamen aus dem eigenen Zauberbuch übernehmen):
-```
+
+```text
 #showtooltip Blitzschlag
 /cast Blitzschlag
 /shrp LIGHTNING_BOLT
@@ -43,9 +45,9 @@ RP-Texte bestätigen keinen erfolgreichen Zauber. Es gibt keine automatische Aus
 
 ## Quellen und Grenzen
 
-- https://questing.wiki/wow-forever/spells/shaman/ (Beta 1.60.1.70170).
-- https://topbuilds.gg/wow-forever/shaman/spellbook/ (1.60.1.71346, 2026-12-09; 57 Klassenfamilien plus 5 generische Einträge).
-- https://talentsforever.com/shaman/races (fünf Völker, Build 1.60.1.71309).
+- <https://questing.wiki/wow-forever/spells/shaman/> (Beta 1.60.1.70170).
+- <https://topbuilds.gg/wow-forever/shaman/spellbook/> (1.60.1.71346, 2026-12-09; 57 Klassenfamilien plus 5 generische Einträge).
+- <https://talentsforever.com/shaman/races> (fünf Völker, Build 1.60.1.71309).
 - Lokalisierte Zaubernamen sind redaktionelle Zuordnungen; im Makro Namen aus dem Client übernehmen. Keine kopierten Zauberbeschreibungen. Numerische Registry, RPControlCenter und RPTextStudio unterstützen das AddOn; der Sammlungszeiger wird separat aktualisiert. Ingame-Abnahme ausstehend.
 
 Code MPL-2.0; Texte CC BY-SA 4.0. Abgeleitete Programmdateien aus SchurkenRP/KriegerRP, Copyright (c) 2026 Hannes Weichselbaum; siehe NOTICE.
