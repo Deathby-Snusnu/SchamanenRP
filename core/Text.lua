@@ -78,6 +78,8 @@ function addon.BuildText(key)
     end))
 end
 function addon.BuildAmbient()
+    local personal = addon.GetLocalizedPersonalText and addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+    if personal then return personal end
     local lang = addon.db and addon.db.outputLanguage or "deDE"
     if not addon.availableLocales[lang] then lang = "deDE" end
     local data = (addon.localeData[lang] or {}).ambient or addon.localeData.deDE.ambient
