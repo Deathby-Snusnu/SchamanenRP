@@ -26,6 +26,15 @@ local function instance()
         DoEmote=function() error("Personal text selection must not trigger native emotes") end,
     },{__index=_G})
     env.CreateFrame=function() return {SetScript=function() end} end
+    env.math=setmetatable({random=function(a,b)
+        if not a then return math.random() end
+        if not app.testRoll then
+            if b then return math.random(a,b) end
+            return math.random(a)
+        end
+        if b then return a+(app.testRoll-1)%(b-a+1) end
+        return 1+(app.testRoll-1)%a
+    end},{__index=math})
     env._G=env
     local function load(path)
         local f
@@ -123,3 +132,86 @@ pools.frFR.MUSIC_TEST_MUSIC={"music fr"}
 assert(personal.BuildText(key)=="normal personal")
 assert(other.db.personalTextsByLocale==nil)
 print(profile.." personal Ambient/MusicRP contract passed")
+
+-- Optional personal-first weighting: endpoints, mixed choices, missing pools,
+-- invalid settings, independent saved variables, and command validation.
+local mixed=instance()
+local mixkey="TEST_MIX"
+local mp=mixed.db.personalTextsByLocale.deDE
+mp[mixkey]={"personal normal"}
+mixed.localeData.deDE.texts[mixkey]={gruppe={"standard normal"}}
+local standard=true
+mixed.GetLocalePoolExact=function(_, section, ...)
+    if standard and (section=="texts" or section=="generalTexts" or section=="Abilities") then
+        if (...)==mixkey then return {"standard normal"} end
+    end
+end
+
+assert(mixed.GetPersonalTextChance()==100)
+assert(mixed.BuildText(mixkey)=="personal normal")
+mixed.db.personalTextChance=0
+assert(mixed.BuildText(mixkey)=="standard normal")
+mixed.db.personalTextChance=50
+mixed.testRoll=50
+assert(mixed.BuildText(mixkey)=="personal normal")
+mixed.testRoll=51
+assert(mixed.BuildText(mixkey)=="standard normal")
+standard=false
+mixed.localeData.deDE.texts[mixkey]=nil
+assert(mixed.BuildText(mixkey)=="personal normal")
+mixed.db.personalTextChance=0
+assert(mixed.BuildText(mixkey)==nil)
+standard=true
+mixed.localeData.deDE.texts[mixkey]={gruppe={"standard normal"}}
+mp[mixkey]=nil
+mixed.testRoll=1
+mixed.db.personalTextChance=50
+assert(mixed.BuildText(mixkey)=="standard normal")
+mp[mixkey]={"personal normal"}
+for _, invalid in ipairs({"bad", -1, 101, 1.5, 0/0}) do
+    mixed.db.personalTextChance=invalid
+    assert(mixed.GetPersonalTextChance()==100)
+    assert(mixed.BuildText(mixkey)=="personal normal")
+end
+local notifications={}
+mixed.Console={L=function(de) return de end}
+mixed.Notify=function(msg) notifications[#notifications+1]=msg end
+assert(mixed.HandlePersonalChanceCommand("personal","chance 35","/test"))
+assert(mixed.db.personalTextChance==35)
+assert(mixed.HandlePersonalChanceCommand("personal","chance","/test"))
+assert(mixed.HandlePersonalChanceCommand("personal","chance 101","/test"))
+assert(mixed.HandlePersonalChanceCommand("personal","chance 2.5","/test"))
+assert(mixed.db.personalTextChance==35 and #notifications==4)
+assert(not mixed.HandlePersonalChanceCommand("personal","","/test"))
+assert(other.db.personalTextChance==nil)
+print(profile.." personal priority normal/command contract passed")
+
+-- Reuse the pre-existing real runtime Ambient/MusicRP fixtures.
+personal.db.outputLanguage="deDE"
+personal.db.personalTextChance=0
+personal.testRoll=1
+assert(ambient(category)=="ambient standard")
+personal.db.personalTextChance=100
+assert(ambient(category)=="ambient de")
+personal.db.personalTextChance=50
+assert(ambient(category)=="ambient de")
+personal.testRoll=100
+assert(ambient(category)=="ambient standard")
+personal.db.musicEnabled=true
+personal.db.musicChance=100
+personal.db.personalTextChance=0
+assert(personal.ChooseMusicText(key)=="music standard")
+personal.db.personalTextChance=100
+assert(personal.ChooseMusicText(key)=="music de")
+personal.db.personalTextChance=50
+personal.testRoll=1
+assert(personal.ChooseMusicText(key)=="music de")
+personal.testRoll=100
+assert(personal.ChooseMusicText(key)=="music standard")
+personal.db.musicChance=25
+personal.db.personalTextChance=100
+assert(personal.ChooseMusicText(key)==nil)
+personal.db.musicEnabled=false
+personal.db.musicChance=100
+assert(personal.ChooseMusicText(key)==nil)
+print(profile.." personal priority Ambient/MusicRP contract passed")
